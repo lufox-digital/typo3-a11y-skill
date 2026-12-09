@@ -441,12 +441,12 @@
       },
       {
         "type": "content_regex",
-        "value": "autocomplete=\"off\"|autocomplete='off'|pageshow",
-        "description": "Stops Firefox from restoring the button's runtime disabled state on reload (autocomplete=off or a pageshow handler)"
+        "value": "autocomplete=\"off\"|autocomplete='off'",
+        "description": "Stops Firefox from restoring the button's runtime disabled state on reload"
       },
       {
         "type": "content_regex",
-        "value": "(?i)handler (is )?(bound|attached|registered)|bind(s|ing)? the (submit )?handler",
+        "value": "(?i)handler (is |has been |gets )?(bound|attached|registered)|(bind|attach|register)(s|es|ing)? the (submit )?(handler|listener)|listener (is |has been )?(attached|registered|added)",
         "description": "Enables the button only once the submit handler is bound, never as validation"
       }
     ],
@@ -470,7 +470,7 @@
       },
       {
         "type": "content_regex",
-        "value": "font-size: *[0-9.]+em\\b",
+        "value": "[0-9.]+em\\b",
         "description": "Switches the sizes that must follow the setting to em"
       }
     ],

@@ -294,7 +294,7 @@ Instead: keep the button enabled, validate on click, and show error messages:
 
 - `method="post"` on the form, so a submit that slips through never puts field values in the URL
 - a `<noscript>` notice at the top of the form, above the fields, saying the form needs JavaScript
-- a guard against Firefox restoring a control's runtime `disabled` state on reload: `autocomplete="off"` on the button works, but HTML does not allow the attribute on `<button>` and a validator flags it; the conforming alternative is to set the state again in a `pageshow` handler. Enable the inputs in the same step, since a submit in flight may have disabled them
+- `autocomplete="off"` on the button: Firefox restores a control's runtime state on reload, before any script runs, so a stale or failing script would leave an enabled button without a handler. HTML does not allow the attribute on `<button>` and a validator flags it; accept that finding for this one button. Enable the inputs in the same step, since a submit in flight may have disabled them
 - a message in the form's error area when initialisation throws, and a script URL that a deploy cannot leave stale in the cache (versioned or `no-cache`), or users meet a button that never enables
 
 ```html
@@ -583,7 +583,7 @@ A handle that resizes a panel or sidebar works with the keyboard, not by draggin
 - `role="separator"`, `tabindex="0"`, an accessible name (`aria-label="Resize sidebar"`) and `aria-orientation` (`vertical` for a handle between side-by-side panes)
 - `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, updated on every drag and key press
 - arrow keys resize it, and it has a visible `:focus-visible` style
-- a single-pointer alternative to dragging (WCAG 2.5.7): buttons that step the size, or a click that collapses and restores the pane
+- a single-pointer alternative to dragging (WCAG 2.5.7): buttons that step the size, or a click on the track that sets it; a collapse toggle alone offers two states and does not replace resizing
 - a pointer hit area of at least 24x24 CSS px; widen a thin bar with a pseudo-element
 
 ---
