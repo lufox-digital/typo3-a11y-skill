@@ -424,5 +424,61 @@
         "4.5:1 is required. APCA cannot waive WCAG. Keep white text on #4A90D9 and add a darker border."
       ]
     }
+  },
+  {
+    "name": "submit-disabled-only-until-handler-bound",
+    "prompt": "Our password change form is submitted by a JavaScript handler. Without JavaScript, or before the script has loaded, the browser submits it natively and the passwords end up in the URL. How do we stop that without breaking accessibility?",
+    "assertions": [
+      {
+        "type": "content_regex",
+        "value": "method=\"post\"|method='post'",
+        "description": "Declares method=\"post\" so a native submit never puts field values in the query string"
+      },
+      {
+        "type": "content_regex",
+        "value": "<noscript",
+        "description": "Tells users without JavaScript that the form needs it"
+      },
+      {
+        "type": "content_regex",
+        "value": "autocomplete=\"off\"|autocomplete='off'|pageshow",
+        "description": "Stops Firefox from restoring the button's runtime disabled state on reload (autocomplete=off or a pageshow handler)"
+      },
+      {
+        "type": "content_regex",
+        "value": "(?i)(until|after|once) .{0,40}handler",
+        "description": "Enables the button only once the submit handler is bound, never as validation"
+      }
+    ],
+    "samples": {
+      "passing": "Give the form method=\"post\" and put a <noscript> notice at the top of the form. Render the submit button disabled with autocomplete=\"off\" (Firefox otherwise restores its runtime disabled state on reload) and enable it once the submit handler is bound, in the same function. This is the only reason to render a submit button disabled; never use it for validation.",
+      "failing": [
+        "Never disable the submit button. Keep it enabled and validate on click.",
+        "Disable the submit button until every field is valid, then enable it."
+      ]
+    }
+  },
+  {
+    "name": "em-follows-in-app-text-size",
+    "prompt": "Our app has its own text-size setting: it sets --font-scale on <body>, and body text grows with it. Labels in the sidebar declared as font-size: 0.9rem do not grow. Why, and what is the fix?",
+    "assertions": [
+      {
+        "type": "content_regex",
+        "value": "(?i)(root|<html>|html element)",
+        "description": "Explains that rem resolves against the root element, not body"
+      },
+      {
+        "type": "content_regex",
+        "value": "[0-9.]+em\\b|\\bem\\b",
+        "description": "Switches the sizes that must follow the setting to em"
+      }
+    ],
+    "samples": {
+      "passing": "rem resolves against the root element (<html>), and the scale is set on <body>, so rem ignores it. Use em for sizes that must follow the in-app setting: font-size: 0.9em. Keep rem everywhere else.",
+      "failing": [
+        "Increase the value to 1rem so the labels are larger.",
+        "Use px instead: font-size: 14px."
+      ]
+    }
   }
 ]

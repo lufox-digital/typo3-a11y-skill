@@ -185,6 +185,7 @@ Key rules:
 - **`aria-describedby`** pointing to the error message `id`
 - **`role="alert"`** or **`aria-live="assertive"`** for dynamically injected errors
 - **Bootstrap:** `.is-invalid` on the input, `.invalid-feedback` for the message
+- **Name the field by its visible label** in the message and in the error summary (`Email address: …`), never "This field", "The input" or an internal name; summary and label use the same words
 
 ### Error Summary at Top of Form
 

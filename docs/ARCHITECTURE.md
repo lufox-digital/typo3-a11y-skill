@@ -24,8 +24,8 @@ skills/typo3-a11y/
 ### SKILL.md (entry point)
 
 YAML frontmatter (name, description) plus the recommendations that hold for every
-sitepackage: skip links, underlined body links, never disabling buttons, no
-`role="menu"` for navigation, zoomable viewport, `aria-expanded` on disclosure
+sitepackage: skip links, underlined body links, never disabling buttons for
+validation, no `role="menu"` for navigation, zoomable viewport, `aria-expanded` on disclosure
 triggers, and the per-content-element checklist. Agents read this first, so it
 stays short: the `skill-repo` validator counts the lines of the body after the
 frontmatter, warns above 300 and fails above 500 — anything longer belongs in a
