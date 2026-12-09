@@ -470,13 +470,12 @@ All interactive elements must have visible focus indicators:
 
 `:focus-visible` shows focus only for keyboard navigation, not mouse clicks. The outline must have 3:1 contrast against adjacent colors.
 
-When a selected state already uses the focus colour (an active row whose background is the focus token), a one-colour ring measures 1:1 on it. Use a two-colour indicator and measure each ring against what it touches: the outer ring against the surrounding surface, the inner ring against the element. Both rings sit inside the element, so a scroll container cannot clip them:
+When a selected state already uses the focus colour (an active row whose background is the focus token), a ring in the focus colour measures 1:1 on it. Draw the ring inside the row in a colour that has 3:1 against the row's background (`--on-active`) and measure it against the row. The ring sits inside the element, so a scroll container cannot clip it:
 
 ```scss
 .list-item.is-active:focus-visible {
-    outline: 0.125rem solid var(--on-active);           // inner ring, against the row
+    outline: 0.125rem solid var(--on-active); // against the active row's background
     outline-offset: -0.25rem;
-    box-shadow: inset 0 0 0 0.125rem var(--focus-ring); // outer ring, against the surface
 }
 ```
 

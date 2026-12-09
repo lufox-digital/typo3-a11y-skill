@@ -44,7 +44,7 @@ The heading link gets a `::after` pseudo-element stretched over the entire card.
 <article class="ce-teaser">
     <f:if condition="{image}">
         <div class="ce-teaser__media">
-            <f:image image="{image}" alt="" class="ce-teaser__image" loading="lazy" />
+            <f:image image="{image}" alt="" title="" class="ce-teaser__image" loading="lazy" />
         </div>
     </f:if>
     <div class="ce-teaser__body">
