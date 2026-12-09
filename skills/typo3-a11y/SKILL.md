@@ -22,7 +22,7 @@ These rules should be followed in every TYPO3 sitepackage:
 
 1. **Skip links required** -- first focusable element on every page
 2. **Links underlined in body text** -- color alone is not sufficient for link identification
-3. **Never disable buttons** -- validate on click, show error messages
+3. **Never disable buttons for validation** -- validate on click, show error messages. Only a form a script must submit starts disabled until its handler is bound (`accessibility.md`, Don't Disable Buttons)
 4. **No `role="menu"` for navigation** -- use `<nav>` > `<ul role="list">` > `<a>`
 5. **`role="list"` on styled lists** -- preserves list semantics when `list-style: none` is applied
 6. **Viewport must allow zoom** -- never use `user-scalable=no` or `maximum-scale=1`

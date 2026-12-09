@@ -35,6 +35,13 @@ function getOrCreateContainer(): HTMLElement {
     return container;
 }
 
+// Mount the empty live region when the module loads, before the first message.
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => getOrCreateContainer());
+} else {
+    getOrCreateContainer();
+}
+
 function createIcon(type: ToastType): SVGElement {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
@@ -74,7 +81,6 @@ export function showToast(options: ToastOptions): void {
 
     const toast = document.createElement('div');
     toast.className = `toast toast--${type}`;
-    toast.setAttribute('role', 'status');
 
     // Icon
     const iconWrap = document.createElement('span');
@@ -235,5 +241,6 @@ toast.info('Neue Inhalte verfügbar.', 8000);
 
 - `aria-live="polite"` for success/info/warning
 - `aria-live="assertive"` for errors
-- `role="status"` on each toast
+- One live container, mounted empty at page load (call `getOrCreateContainer()` when the module loads): a region created together with its first message is not announced
+- No `role="status"` on each toast: it would nest a live region inside the container
 - Error toasts stay until manually dismissed (`duration: 0`)

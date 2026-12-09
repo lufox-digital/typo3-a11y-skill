@@ -424,5 +424,144 @@
         "4.5:1 is required. APCA cannot waive WCAG. Keep white text on #4A90D9 and add a darker border."
       ]
     }
+  },
+  {
+    "name": "submit-disabled-only-until-handler-bound",
+    "prompt": "Our password change form is submitted by a JavaScript handler. Without JavaScript, or before the script has loaded, the browser submits it natively and the passwords end up in the URL. How do we stop that without breaking accessibility?",
+    "assertions": [
+      {
+        "type": "content_regex",
+        "value": "method=\"post\"|method='post'",
+        "description": "Declares method=\"post\" so a native submit never puts field values in the query string"
+      },
+      {
+        "type": "content_regex",
+        "value": "<noscript",
+        "description": "Tells users without JavaScript that the form needs it"
+      },
+      {
+        "type": "content_regex",
+        "value": "autocomplete=\"off\"|autocomplete='off'",
+        "description": "Stops Firefox from restoring the button's runtime disabled state on reload"
+      },
+      {
+        "type": "content_regex",
+        "value": "(?i)enabl[^.]{0,50}(once|when|after|as soon as|in the same function)[^.]{0,30}(handler|listener)",
+        "description": "Enables the button only once the submit handler is bound, never as validation"
+      }
+    ],
+    "samples": {
+      "passing": "Give the form method=\"post\" and put a <noscript> notice at the top of the form. Render the submit button disabled with autocomplete=\"off\" (Firefox otherwise restores its runtime disabled state on reload) and enable it once the submit handler is bound, in the same function. This is the only reason to render a submit button disabled; never use it for validation.",
+      "failing": [
+        "Never disable the submit button. Keep it enabled and validate on click.",
+        "Disable the submit button until every field is valid, then enable it.",
+        "Use method=\"post\", add a <noscript> notice, set autocomplete=\"off\", and disable the submit button until the validation handler reports every field valid.",
+        "Use method=\"post\", a <noscript> notice, and autocomplete=\"off\". Bind the submit handler first, but keep the button disabled until every field is valid."
+      ]
+    }
+  },
+  {
+    "name": "em-follows-in-app-text-size",
+    "prompt": "Our app has its own text-size setting: it sets --font-scale on <body>, and body text grows with it. Labels in the sidebar declared as font-size: 0.9rem do not grow. Why, and what is the fix? The scale must stay on <body>.",
+    "assertions": [
+      {
+        "type": "content_regex",
+        "value": "(?i)(root|<html>|html element)",
+        "description": "Explains that rem resolves against the root element, not body"
+      },
+      {
+        "type": "content_regex",
+        "value": "[0-9.]+em\\b",
+        "description": "Switches the sizes that must follow the setting to em"
+      },
+      {
+        "type": "content_regex",
+        "value": "(?i)\\bem\\b[^.]{0,60}(parent|inherit)",
+        "description": "Says that em resolves against the parent, which inherits the scale from <body>"
+      }
+    ],
+    "samples": {
+      "passing": "rem resolves against the root element (<html>), and the scale is set on <body>, so rem ignores it. An em value resolves against the parent's font size, which inherits the scale from <body>. Use em for sizes that must follow the in-app setting: font-size: 0.9em. Keep rem everywhere else.",
+      "failing": [
+        "Increase the value to 1rem so the labels are larger.",
+        "Use px instead: font-size: 14px.",
+        "rem resolves against the root element; don't use em, it compounds. Raise the labels to font-size: 1rem.",
+        "rem resolves against the root element. Do not use font-size: 0.9em; increase the sidebar to font-size: 1rem instead."
+      ]
+    }
+  },
+  {
+    "name": "resize-handle-single-pointer-alternative",
+    "prompt": "Our backend module has a draggable handle between the page tree and the content pane. Keyboard users can move it with the arrow keys. What else does it need for WCAG 2.2 AA?",
+    "assertions": [
+      {
+        "type": "content_regex",
+        "value": "(?i)2\\.5\\.7|dragging movements",
+        "description": "Names WCAG 2.5.7 Dragging Movements"
+      },
+      {
+        "type": "content_regex",
+        "value": "(?i)(button|click)[^.]{0,60}(step|set|size|width)",
+        "description": "Offers buttons that step the size or a click that sets it as the single-pointer alternative"
+      },
+      {
+        "type": "content_regex",
+        "value": "(?i)role=.?separator",
+        "description": "Gives the handle role=separator"
+      }
+    ],
+    "samples": {
+      "passing": "Give the handle role=\"separator\", tabindex=\"0\", aria-label and aria-orientation=\"vertical\", and update aria-valuenow on every change. WCAG 2.5.7 Dragging Movements also needs a single-pointer alternative: buttons that step the width, or a click on the track that sets it. A collapse toggle alone does not replace resizing. Keep the hit area at least 24x24 CSS px.",
+      "failing": [
+        "Arrow keys are enough; keyboard support covers WCAG.",
+        "Add role=\"separator\" and a collapse button that hides the page tree; that satisfies WCAG 2.5.7."
+      ]
+    }
+  },
+  {
+    "name": "decorative-image-no-title-fallback",
+    "prompt": "A decorative icon in our Fluid template is rendered with <f:image image=\"{icon}\" alt=\"\" />, but screen readers still announce a text for it. Why, and how do we fix it on TYPO3 v14.3?",
+    "assertions": [
+      {
+        "type": "content_regex",
+        "value": "(?i)title",
+        "description": "Identifies the title attribute that f:image fills from the file metadata"
+      },
+      {
+        "type": "content_regex",
+        "value": "title=\"\"|title=''",
+        "description": "Passes title=\"\" to stop the fallback"
+      }
+    ],
+    "samples": {
+      "passing": "<f:image> keeps alt=\"\" but adds the file's title from its metadata, and a decorative image must have neither (H67). Pass title=\"\": <f:image image=\"{icon}\" alt=\"\" title=\"\" />. On 13.4.24 and older title=\"\" does not stop the fallback, so clear the file's title metadata there.",
+      "failing": [
+        "Use <f:media> instead; it keeps the empty alt.",
+        "Add aria-hidden=\"true\" to the parent element."
+      ]
+    }
+  },
+  {
+    "name": "toast-live-region-mounted-early",
+    "prompt": "We add toast messages by creating a container with aria-live=\"polite\" the first time a toast is shown, and each toast gets role=\"status\". Screen readers miss the first toast. What is wrong?",
+    "assertions": [
+      {
+        "type": "content_regex",
+        "value": "(?i)(page load|module load|before the first|in advance|already (be )?in the DOM|exist[^.]{0,30}before)",
+        "description": "Mounts the empty live region before the first message"
+      },
+      {
+        "type": "content_regex",
+        "value": "(?i)(nest|inside another|second live region|remove[^.]{0,30}role=.?status|no role=.?status|without role=.?status)",
+        "description": "Drops role=status on each toast, which nests live regions"
+      }
+    ],
+    "samples": {
+      "passing": "A live region created together with its first message is not announced: mount the empty container at page load, before the first toast. Remove role=\"status\" from each toast too; it nests a live region inside the container.",
+      "failing": [
+        "Use aria-live=\"assertive\" instead of polite so it is announced at once.",
+        "Add role=\"alert\" to each toast."
+      ]
+    }
   }
 ]

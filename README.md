@@ -45,7 +45,7 @@ composer require netresearch/typo3-a11y-skill
 
 The repository ships Markdown and configuration, no executable code. Its tests are the structural validators and the evals:
 
-- `evals/evals.json` holds one eval per rule that is easy to state and easy to get wrong: a prompt an agent might receive, regular-expression assertions a correct answer must match, and, for 8 of the 17 evals, `samples` of a passing and a failing answer. A pull request that adds an eval or changes its assertions must add samples (see below).
+- `evals/evals.json` holds one eval per rule that is easy to state and easy to get wrong: a prompt an agent might receive, regular-expression assertions a correct answer must match, and, for 14 of the 22 evals, `samples` of a passing and a failing answer. A pull request that adds an eval or changes its assertions must add samples (see below).
 - `validate-evals.sh` (from `netresearch/skill-repo-skill`) checks the structure of every eval and runs its assertions against its samples with the same `grep -E` the grader uses.
 - `validate-skill.sh` (same source) checks the skill layout, the `SKILL.md` frontmatter and size, the manifests and the presence of `README.md`, the licence files and `.gitignore`.
 - The pre-commit hooks in `.pre-commit-config.yaml` run `validate-skill.sh`, the version-parity check, markdownlint, yamllint, actionlint, JSON and YAML syntax, ruff and ShellCheck.

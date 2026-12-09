@@ -198,6 +198,15 @@ assert d.getbbox() is None, "rendering changed"
 Different image dimensions mean the box changed size — compare the numbers
 first, since `getbbox()` cannot answer at all in that case.
 
+## Text announced twice
+
+* Text that only screen readers need and that `aria-describedby` points to is
+  hidden with `hidden`, not a visually hidden class: the description still resolves, and browse mode no longer reads
+  the text a second time.
+* A visible count (a `22` in a tab badge) gets `aria-hidden="true"`, with a
+  visually hidden full phrase (`22 open`) next to it.
+* Drop a `title` that repeats visually hidden text on the same element.
+
 ## Bootstrap 5 badges: white text by default
 
 `.badge` sets `--bs-badge-color: #fff` and no background. Three consequences:
