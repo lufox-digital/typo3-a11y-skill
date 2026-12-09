@@ -628,7 +628,7 @@ ARIA creates relationships between elements using ID references:
 Complex images (charts, infographics) need a longer description: pair a brief `alt` with a `<figcaption>` referenced via `aria-describedby`.
 
 - A logo next to the visible site or product name is decorative: `alt=""`, or the name is announced twice. Only a logo that stands alone carries the name in its `alt`.
-- A decorative image has neither `alt` text nor a `title` (W3C technique H67). `<f:image>` keeps `alt=""` but adds the file's title unless you pass `title=""`; `<f:media>` replaces an empty `alt` with the file's alternative text, so render decorative images with `<f:image alt="" title="">` (v13.4 and v14.3). Every other fallback that fills missing text (RTE image plugins, custom partials) must keep an explicit `alt=""` too.
+- A decorative image has neither `alt` text nor a `title` (W3C technique H67). `<f:image>` keeps `alt=""` but adds the file's title unless you pass `title=""`; `<f:media>` replaces an empty `alt` with the file's alternative text, so render decorative images with `<f:image alt="" title="">` (v13.4.25+ and v14.3; up to 13.4.24 `title=""` does not stop the fallback, so clear the file's title metadata there). Every other fallback that fills missing text (RTE image plugins, custom partials) must keep an explicit `alt=""` too.
 
 ### Live Regions
 
