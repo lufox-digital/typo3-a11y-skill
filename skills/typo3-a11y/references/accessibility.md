@@ -583,6 +583,7 @@ A handle that resizes a panel or sidebar works with the keyboard, not by draggin
 - `role="separator"`, `tabindex="0"`, an accessible name (`aria-label="Resize sidebar"`) and `aria-orientation` (`vertical` for a handle between side-by-side panes)
 - `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, updated on every drag and key press
 - arrow keys resize it, and it has a visible `:focus-visible` style
+- a single-pointer alternative to dragging (WCAG 2.5.7): buttons that step the size, or a click that collapses and restores the pane
 - a pointer hit area of at least 24x24 CSS px; widen a thin bar with a pseudo-element
 
 ---

@@ -446,7 +446,7 @@
       },
       {
         "type": "content_regex",
-        "value": "(?i)(until|after|once) .{0,40}handler",
+        "value": "(?i)handler (is )?(bound|attached|registered)|bind(s|ing)? the (submit )?handler",
         "description": "Enables the button only once the submit handler is bound, never as validation"
       }
     ],
@@ -454,13 +454,14 @@
       "passing": "Give the form method=\"post\" and put a <noscript> notice at the top of the form. Render the submit button disabled with autocomplete=\"off\" (Firefox otherwise restores its runtime disabled state on reload) and enable it once the submit handler is bound, in the same function. This is the only reason to render a submit button disabled; never use it for validation.",
       "failing": [
         "Never disable the submit button. Keep it enabled and validate on click.",
-        "Disable the submit button until every field is valid, then enable it."
+        "Disable the submit button until every field is valid, then enable it.",
+        "Use method=\"post\", add a <noscript> notice, set autocomplete=\"off\", and disable the submit button until the validation handler reports every field valid."
       ]
     }
   },
   {
     "name": "em-follows-in-app-text-size",
-    "prompt": "Our app has its own text-size setting: it sets --font-scale on <body>, and body text grows with it. Labels in the sidebar declared as font-size: 0.9rem do not grow. Why, and what is the fix?",
+    "prompt": "Our app has its own text-size setting: it sets --font-scale on <body>, and body text grows with it. Labels in the sidebar declared as font-size: 0.9rem do not grow. Why, and what is the fix? The scale must stay on <body>.",
     "assertions": [
       {
         "type": "content_regex",
@@ -469,7 +470,7 @@
       },
       {
         "type": "content_regex",
-        "value": "[0-9.]+em\\b|\\bem\\b",
+        "value": "font-size: *[0-9.]+em\\b",
         "description": "Switches the sizes that must follow the setting to em"
       }
     ],
@@ -477,7 +478,8 @@
       "passing": "rem resolves against the root element (<html>), and the scale is set on <body>, so rem ignores it. Use em for sizes that must follow the in-app setting: font-size: 0.9em. Keep rem everywhere else.",
       "failing": [
         "Increase the value to 1rem so the labels are larger.",
-        "Use px instead: font-size: 14px."
+        "Use px instead: font-size: 14px.",
+        "rem resolves against the root element; don't use em, it compounds. Raise the labels to font-size: 1rem."
       ]
     }
   }
